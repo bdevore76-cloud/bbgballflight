@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.7px Arial; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;title&gt;BBG Ball Flight Creator&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;style&gt;</span></p>
+<p class="p1"><span class="s1">    body { background: #0a0a0a; color: white; font-family: system-ui; }</span></p>
+<p class="p1"><span class="s1">    .accent-red { color: #C00000; }</span></p>
+<p class="p1"><span class="s1">    .slider-thumb { accent-color: #C00000; }</span></p>
+<p class="p1"><span class="s1">    canvas { background: #111827; border-radius: 12px; }</span></p>
+<p class="p1"><span class="s1">    .strike-btn {</span></p>
+<p class="p1"><span class="s1">      transition: all 0.2s;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .strike-btn.active {</span></p>
+<p class="p1"><span class="s1">      background-color: #450a0a !important;</span></p>
+<p class="p1"><span class="s1">      border: 2px solid #C00000;</span></p>
+<p class="p1"><span class="s1">      color: white;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">  &lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="min-h-screen"&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="max-w-5xl mx-auto p-6"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;h1 class="text-5xl font-bold text-center mb-2 accent-red"&gt;BBG Ball Flight Creator&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;p class="text-center text-zinc-400 mb-10"&gt;TrackMan-Accurate Ball Flight Simulator&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;div class="grid grid-cols-1 lg:grid-cols-12 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;!-- Controls --&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="lg:col-span-5 bg-zinc-900 rounded-3xl p-8"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;h2 class="text-2xl font-semibold mb-8 flex items-center gap-3"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;i class="fa-solid fa-sliders"&gt;&lt;/i&gt; Controls</span></p>
+<p class="p1"><span class="s1">        &lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;!-- Pro Preset --&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="mb-8"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;label class="block text-sm mb-2"&gt;PGA / LPGA Pro Preset&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;select id="proPreset" onchange="loadProPreset()" </span></p>
+<p class="p1"><span class="s1">                  class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl p-3 text-white"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value=""&gt;— Select Pro —&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="mcilroy"&gt;Rory McIlroy&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="dechambeau"&gt;Bryson DeChambeau&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="rahm"&gt;Jon Rahm&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="scheffler"&gt;Scottie Scheffler&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="finau"&gt;Tony Finau&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="burns"&gt;Sam Burns&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="morikawa"&gt;Collin Morikawa&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="hovland"&gt;Viktor Hovland&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="koepka"&gt;Brooks Koepka&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="johnson"&gt;Dustin Johnson&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="thomas"&gt;Justin Thomas&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="cantlay"&gt;Patrick Cantlay&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="korda"&gt;Nelly Korda&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="henderson"&gt;Brooke Henderson&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;option value="thitikul"&gt;Atthaya Thitikul&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/select&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="space-y-8"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label class="flex justify-between text-sm mb-2"&gt;&lt;span&gt;Swing Speed&lt;/span&gt;&lt;span id="speedVal" class="accent-red font-mono"&gt;98&lt;/span&gt; mph&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input type="range" id="swingSpeed" min="70" max="125" value="98" class="w-full slider-thumb"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label class="flex justify-between text-sm mb-2"&gt;&lt;span&gt;Angle of Attack&lt;/span&gt;&lt;span id="attackVal" class="accent-red font-mono"&gt;-1.2&lt;/span&gt;°&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input type="range" id="attackAngle" min="-8" max="8" value="-1.2" step="0.1" class="w-full slider-thumb"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label class="flex justify-between text-sm mb-2"&gt;&lt;span&gt;Club Path&lt;/span&gt;&lt;span id="pathVal" class="accent-red font-mono"&gt;+2.5&lt;/span&gt;°&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input type="range" id="clubPath" min="-8" max="8" value="2.5" step="0.1" class="w-full slider-thumb"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label class="flex justify-between text-sm mb-2"&gt;&lt;span&gt;Face Angle&lt;/span&gt;&lt;span id="faceVal" class="accent-red font-mono"&gt;-1.0&lt;/span&gt;°&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input type="range" id="faceAngle" min="-8" max="8" value="-1.0" step="0.1" class="w-full slider-thumb"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label class="block text-sm mb-3"&gt;Strike Location on Face&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="grid grid-cols-3 gap-2 text-center text-xs bg-zinc-950 p-3 rounded-2xl" id="strikeGrid"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(0,2)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="0" data-x="2"&gt;High Toe&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(0,1)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="0" data-x="1"&gt;High Mid&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(0,0)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="0" data-x="0"&gt;High Heel&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              </span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(1,2)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="1" data-x="2"&gt;Mid Toe&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(1,1)" class="strike-btn bg-zinc-700 py-3 rounded-xl active" id="centerBtn" data-y="1" data-x="1"&gt;Center&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(1,0)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="1" data-x="0"&gt;Mid Heel&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              </span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(2,2)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="2" data-x="2"&gt;Low Toe&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(2,1)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="2" data-x="1"&gt;Low Mid&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;button onclick="setStrike(2,0)" class="strike-btn bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl" data-y="2" data-x="0"&gt;Low Heel&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      &lt;!-- Flight Visualizer --&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="lg:col-span-7"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;h3 class="text-lg font-semibold mb-3 flex items-center gap-2"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;i class="fa-solid fa-compass"&gt;&lt;/i&gt; Ball Flight Path (Top Down View)</span></p>
+<p class="p1"><span class="s1">        &lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;canvas id="flightCanvas" width="700" height="620" class="w-full shadow-2xl"&gt;&lt;/canvas&gt;</span></p>
+<p class="p1"><span class="s1">        </span></p>
+<p class="p1"><span class="s1">        &lt;div class="bg-zinc-900 rounded-2xl p-6 mt-6 grid grid-cols-4 gap-4 text-center"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div&gt;&lt;p class="text-zinc-400 text-sm"&gt;Carry&lt;/p&gt;&lt;p id="carry" class="text-4xl font-bold accent-red"&gt;256&lt;/p&gt;&lt;p class="text-xs text-zinc-500"&gt;yards&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div&gt;&lt;p class="text-zinc-400 text-sm"&gt;Total&lt;/p&gt;&lt;p id="total" class="text-4xl font-bold"&gt;279&lt;/p&gt;&lt;p class="text-xs text-zinc-500"&gt;yards&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div&gt;&lt;p class="text-zinc-400 text-sm"&gt;Apex&lt;/p&gt;&lt;p id="apex" class="text-4xl font-bold"&gt;98&lt;/p&gt;&lt;p class="text-xs text-zinc-500"&gt;ft&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div&gt;&lt;p class="text-zinc-400 text-sm"&gt;Curve&lt;/p&gt;&lt;p id="curve" class="text-4xl font-bold text-yellow-400"&gt;+22&lt;/p&gt;&lt;p class="text-xs text-zinc-500"&gt;yards&lt;/p&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">  &lt;script&gt;</span></p>
+<p class="p1"><span class="s1">    const canvas = document.getElementById('flightCanvas');</span></p>
+<p class="p1"><span class="s1">    const ctx = canvas.getContext('2d');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    let strikeX = 1;</span></p>
+<p class="p1"><span class="s1">    let strikeY = 1;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    function updateStrikeHighlight() {</span></p>
+<p class="p1"><span class="s1">      const buttons = document.querySelectorAll('#strikeGrid button');</span></p>
+<p class="p1"><span class="s1">      buttons.forEach(btn =&gt; btn.classList.remove('active'));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      buttons.forEach(btn =&gt; {</span></p>
+<p class="p1"><span class="s1">        if (parseInt(btn.dataset.x) === strikeX &amp;&amp; parseInt(btn.dataset.y) === strikeY) {</span></p>
+<p class="p1"><span class="s1">          btn.classList.add('active');</span></p>
+<p class="p1"><span class="s1">        }</span></p>
+<p class="p1"><span class="s1">      });</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    function setStrike(y, x) {</span></p>
+<p class="p1"><span class="s1">      strikeX = x;</span></p>
+<p class="p1"><span class="s1">      strikeY = y;</span></p>
+<p class="p1"><span class="s1">      updateStrikeHighlight();</span></p>
+<p class="p1"><span class="s1">      updateFlight();</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    const proData = {</span></p>
+<p class="p1"><span class="s1">      "mcilroy": { speed: 120, attack: -1.8, path: 1.2, face: -0.5 },</span></p>
+<p class="p1"><span class="s1">      "dechambeau": { speed: 125, attack: -2.5, path: -3.5, face: -4.0 },</span></p>
+<p class="p1"><span class="s1">      "rahm": { speed: 118, attack: -2.2, path: 2.8, face: 1.5 },</span></p>
+<p class="p1"><span class="s1">      "scheffler": { speed: 117, attack: -1.5, path: 0.8, face: 0.2 },</span></p>
+<p class="p1"><span class="s1">      "finau": { speed: 119, attack: -2.0, path: 3.5, face: 2.8 },</span></p>
+<p class="p1"><span class="s1">      "burns": { speed: 115, attack: -1.0, path: 1.5, face: 0.8 },</span></p>
+<p class="p1"><span class="s1">      "morikawa": { speed: 113, attack: -1.8, path: -1.2, face: -2.0 },</span></p>
+<p class="p1"><span class="s1">      "hovland": { speed: 116, attack: -2.1, path: 2.2, face: 1.8 },</span></p>
+<p class="p1"><span class="s1">      "koepka": { speed: 118, attack: -2.4, path: 0.5, face: -0.8 },</span></p>
+<p class="p1"><span class="s1">      "johnson": { speed: 119, attack: -1.6, path: 2.0, face: 1.2 },</span></p>
+<p class="p1"><span class="s1">      "thomas": { speed: 117, attack: -1.9, path: -2.5, face: -3.0 },</span></p>
+<p class="p1"><span class="s1">      "cantlay": { speed: 114, attack: -1.4, path: 1.0, face: 0.5 },</span></p>
+<p class="p1"><span class="s1">      "korda": { speed: 108, attack: -1.2, path: 2.5, face: 1.8 },</span></p>
+<p class="p1"><span class="s1">      "henderson": { speed: 105, attack: -1.5, path: -2.0, face: -2.5 },</span></p>
+<p class="p1"><span class="s1">      "thitikul": { speed: 107, attack: -1.3, path: 1.8, face: 1.2 }</span></p>
+<p class="p1"><span class="s1">    };</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    function loadProPreset() {</span></p>
+<p class="p1"><span class="s1">      const selected = document.getElementById('proPreset').value;</span></p>
+<p class="p1"><span class="s1">      if (!selected) return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      const data = proData[selected];</span></p>
+<p class="p1"><span class="s1">      document.getElementById('swingSpeed').value = data.speed;</span></p>
+<p class="p1"><span class="s1">      document.getElementById('attackAngle').value = data.attack;</span></p>
+<p class="p1"><span class="s1">      document.getElementById('clubPath').value = data.path;</span></p>
+<p class="p1"><span class="s1">      document.getElementById('faceAngle').value = data.face;</span></p>
+<p class="p1"><span class="s1">      </span></p>
+<p class="p1"><span class="s1">      strikeX = 1;</span></p>
+<p class="p1"><span class="s1">      strikeY = 1;</span></p>
+<p class="p1"><span class="s1">      updateStrikeHighlight();</span></p>
+<p class="p1"><span class="s1">      updateFlight();</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    function getValues() {</span></p>
+<p class="p1"><span class="s1">      return {</span></p>
+<p class="p1"><span class="s1">        speed: parseFloat(document.getElementById('swingSpeed').value),</span></p>
+<p class="p1"><span class="s1">        attack: parseFloat(document.getElementById('attackAngle').value),</span></p>
+<p class="p1"><span class="s1">        path: parseFloat(document.getElementById('clubPath').value),</span></p>
+<p class="p1"><span class="s1">        face: parseFloat(document.getElementById('faceAngle').value)</span></p>
+<p class="p1"><span class="s1">      };</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    function updateFlight() {</span></p>
+<p class="p1"><span class="s1">      const v = getValues();</span></p>
+<p class="p1"><span class="s1">      </span></p>
+<p class="p1"><span class="s1">      let smash = 1.45;</span></p>
+<p class="p1"><span class="s1">      const strikePenalty = Math.abs(strikeX - 1) * 0.085 + Math.abs(strikeY - 1) * 0.055;</span></p>
+<p class="p1"><span class="s1">      smash = Math.max(1.32, smash - strikePenalty);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      let ballSpeed = Math.round(v.speed * smash);</span></p>
+<p class="p1"><span class="s1">      let launchAngle = Math.max(8, 12 + v.attack * 0.8);</span></p>
+<p class="p1"><span class="s1">      let spinRate = Math.round(2800 - v.attack * 80);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      const faceToPath = v.face - v.path;</span></p>
+<p class="p1"><span class="s1">      let spinAxis = faceToPath * 2.8;</span></p>
+<p class="p1"><span class="s1">      spinAxis += (strikeX - 1) * 5.5;</span></p>
+<p class="p1"><span class="s1">      spinAxis += (strikeY - 1) * -2.5;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      const ftpMagnitude = Math.abs(faceToPath);</span></p>
+<p class="p1"><span class="s1">      const ftpDistanceLoss = Math.min(35, ftpMagnitude * 4.2);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      let carry = Math.round(ballSpeed * 1.72 + launchAngle * 2.8 - spinRate / 130);</span></p>
+<p class="p1"><span class="s1">      carry = Math.round(carry * (1 - strikePenalty * 0.6));</span></p>
+<p class="p1"><span class="s1">      carry = Math.max(120, carry - ftpDistanceLoss);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      const total = Math.round(carry * 1.09);</span></p>
+<p class="p1"><span class="s1">      const apex = Math.round(launchAngle * 7 + v.speed / 7);</span></p>
+<p class="p1"><span class="s1">      const curve = Math.round(spinAxis * 1.9);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      document.getElementById('speedVal').textContent = Math.round(v.speed);</span></p>
+<p class="p1"><span class="s1">      document.getElementById('attackVal').textContent = v.attack.toFixed(1);</span></p>
+<p class="p1"><span class="s1">      document.getElementById('pathVal').textContent = v.path.toFixed(1);</span></p>
+<p class="p1"><span class="s1">      document.getElementById('faceVal').textContent = v.face.toFixed(1);</span></p>
+<p class="p1"><span class="s1">      </span></p>
+<p class="p1"><span class="s1">      document.getElementById('carry').textContent = carry;</span></p>
+<p class="p1"><span class="s1">      document.getElementById('total').textContent = total;</span></p>
+<p class="p1"><span class="s1">      document.getElementById('apex').textContent = apex;</span></p>
+<p class="p1"><span class="s1">      </span></p>
+<p class="p1"><span class="s1">      const curveEl = document.getElementById('curve');</span></p>
+<p class="p1"><span class="s1">      curveEl.textContent = curve &gt;= 0 ? `+${curve}` : curve;</span></p>
+<p class="p1"><span class="s1">      curveEl.className = curve &gt;= 0 ? </span></p>
+<p class="p1"><span class="s1">        "text-4xl font-bold text-yellow-400" : "text-4xl font-bold text-blue-400";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      drawFlightPath(carry, curve);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    function drawFlightPath(carry, curve) {</span></p>
+<p class="p1"><span class="s1">      ctx.clearRect(0, 0, canvas.width, canvas.height);</span></p>
+<p class="p1"><span class="s1">      const startX = canvas.width / 2;</span></p>
+<p class="p1"><span class="s1">      const startY = canvas.height - 80;</span></p>
+<p class="p1"><span class="s1">      const maxDistance = Math.max(carry * 1.12, 320);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      // Distance hashmarks</span></p>
+<p class="p1"><span class="s1">      ctx.strokeStyle = '#444';</span></p>
+<p class="p1"><span class="s1">      ctx.lineWidth = 2;</span></p>
+<p class="p1"><span class="s1">      for (let dist = 25; dist &lt;= Math.floor(maxDistance / 25) * 25; dist += 25) {</span></p>
+<p class="p1"><span class="s1">        const y = startY - (dist / maxDistance) * (canvas.height - 160);</span></p>
+<p class="p1"><span class="s1">        ctx.beginPath();</span></p>
+<p class="p1"><span class="s1">        ctx.moveTo(startX - 45, y);</span></p>
+<p class="p1"><span class="s1">        ctx.lineTo(startX + 45, y);</span></p>
+<p class="p1"><span class="s1">        ctx.stroke();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        ctx.fillStyle = '#888';</span></p>
+<p class="p1"><span class="s1">        ctx.font = '12px monospace';</span></p>
+<p class="p1"><span class="s1">        ctx.textAlign = 'right';</span></p>
+<p class="p1"><span class="s1">        ctx.fillText(dist + " yds", startX - 55, y + 4);</span></p>
+<p class="p1"><span class="s1">      }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      // Target line</span></p>
+<p class="p1"><span class="s1">      ctx.strokeStyle = 'rgba(255,255,255,0.15)';</span></p>
+<p class="p1"><span class="s1">      ctx.setLineDash([6, 4]);</span></p>
+<p class="p1"><span class="s1">      ctx.beginPath();</span></p>
+<p class="p1"><span class="s1">      ctx.moveTo(startX, startY);</span></p>
+<p class="p1"><span class="s1">      ctx.lineTo(startX, 60);</span></p>
+<p class="p1"><span class="s1">      ctx.stroke();</span></p>
+<p class="p1"><span class="s1">      ctx.setLineDash([]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      // Ball flight path</span></p>
+<p class="p1"><span class="s1">      ctx.strokeStyle = '#C00000';</span></p>
+<p class="p1"><span class="s1">      ctx.lineWidth = 5;</span></p>
+<p class="p1"><span class="s1">      ctx.shadowBlur = 20;</span></p>
+<p class="p1"><span class="s1">      ctx.shadowColor = '#C00000';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      ctx.beginPath();</span></p>
+<p class="p1"><span class="s1">      ctx.moveTo(startX, startY);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      for (let d = 0; d &lt;= carry; d += 8) {</span></p>
+<p class="p1"><span class="s1">        const progress = d / carry;</span></p>
+<p class="p1"><span class="s1">        const y = startY - (d / maxDistance) * (canvas.height - 160);</span></p>
+<p class="p1"><span class="s1">        const bend = curve * Math.pow(progress, 1.65) * 0.95;</span></p>
+<p class="p1"><span class="s1">        ctx.lineTo(startX + bend, y);</span></p>
+<p class="p1"><span class="s1">      }</span></p>
+<p class="p1"><span class="s1">      ctx.stroke();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">      const finalBend = curve * 0.95;</span></p>
+<p class="p1"><span class="s1">      const finalY = startY - (carry / maxDistance) * (canvas.height - 160);</span></p>
+<p class="p1"><span class="s1">      ctx.fillStyle = '#f1f5f9';</span></p>
+<p class="p1"><span class="s1">      ctx.beginPath();</span></p>
+<p class="p1"><span class="s1">      ctx.arc(startX + finalBend, finalY, 9, 0, Math.PI * 2);</span></p>
+<p class="p1"><span class="s1">      ctx.fill();</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    window.onload = () =&gt; {</span></p>
+<p class="p1"><span class="s1">      updateStrikeHighlight();</span></p>
+<p class="p1"><span class="s1">      updateFlight();</span></p>
+<p class="p1"><span class="s1">    };</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    document.querySelectorAll('input[type="range"]').forEach(slider =&gt; {</span></p>
+<p class="p1"><span class="s1">      slider.addEventListener('input', updateFlight);</span></p>
+<p class="p1"><span class="s1">    });</span></p>
+<p class="p1"><span class="s1">  &lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+</body>
+</html>
